@@ -49,7 +49,7 @@ jobs:
           git commit -m "doc: Update version table"
           git push origin
       - name: Sync with mod.io
-        uses: jcdcdev/jcdcdev.Github.ModioSyncDocs@0.1.26
+        uses: jcdcdev/jcdcdev.Github.ModioSyncDocs@0.1.27
         with:
           logo-path: "docs/logo.png"
           images-path: "docs/screenshots"
