@@ -1,5 +1,6 @@
 workflow: GitFlow/v1
 mode: ContinuousDeployment
+next-version: 14.0.0
 branches:
     dev:
         regex: ^dev$
