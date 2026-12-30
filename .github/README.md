@@ -93,6 +93,7 @@ Leave a comment if you have any suggestions or feature requests.
 ## Version Table
 | Version | Core Version | Game Version |
 |-----|---------| -----------|
+| [14.3.4](https://github.com/jcdcdev/jcdcdev.Eco.Signs/releases/tag/14.3.4) | [14.3.3](https://github.com/jcdcdev/jcdcdev.Eco.Core/releases/tag/14.3.3) | 14.3.3 |
 | [14.3.3](https://github.com/jcdcdev/jcdcdev.Eco.Signs/releases/tag/14.3.3) | [14.3.3](https://github.com/jcdcdev/jcdcdev.Eco.Core/releases/tag/14.3.3) | 14.3.3 |
 | [14.3.2](https://github.com/jcdcdev/jcdcdev.Eco.Signs/releases/tag/14.3.2) | [14.3.2](https://github.com/jcdcdev/jcdcdev.Eco.Core/releases/tag/14.3.2) | 14.3.2 |
 | [14.3.1](https://github.com/jcdcdev/jcdcdev.Eco.Signs/releases/tag/14.3.1) | [14.3.1](https://github.com/jcdcdev/jcdcdev.Eco.Core/releases/tag/14.3.1) | 14.3.1 |
