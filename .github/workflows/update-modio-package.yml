@@ -1,0 +1,43 @@
+name: '🔄 Update Over9000SignPowerMod mod.io dependency'
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15,45 0,12-16 * * *'
+jobs:
+  sync-modio-dependency:
+    runs-on: ubuntu-latest
+    name: '🔧 Sync Over9000SignPowerMod mod.io dependency'
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      dependencyName: 'Over9000SignPowerMod'
+    steps:
+      - name: 📋 Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: 🚀 Execute script
+        id: sync-modio-dependency
+        shell: pwsh
+        run: |
+          Push-Location -Path ./src
+
+          $result = ./update-modio-package.ps1 -dependencyFilePath "./download-dependencies.ps1" -gameName "eco" -modName "over9000signpowermod"
+          Write-Output "updated=$($result.Updated)" >> $env:GITHUB_OUTPUT
+          Write-Output "target-version=$($result.TargetVersion)" >> $env:GITHUB_OUTPUT
+          Write-Output "source-version=$($result.SourceVersion)" >> $env:GITHUB_OUTPUT
+
+          Pop-Location
+      - name: 🤖 Make Pull Request
+        if: steps.sync-modio-dependency.outputs.updated == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "feature: Support ${{ env.dependencyName }} ${{ steps.sync-modio-dependency.outputs.target-version }}"
+          title: "Update ${{ env.dependencyName }} to ${{ steps.sync-modio-dependency.outputs.target-version }}"
+          body: "This PR updates the ${{ env.dependencyName }} mod.io dependency from ${{ steps.sync-modio-dependency.outputs.source-version }} to ${{ steps.sync-modio-dependency.outputs.target-version }}."
+          branch: "update-${{ env.dependencyName }}-from-${{ steps.sync-modio-dependency.outputs.source-version }}-to-${{ steps.sync-modio-dependency.outputs.target-version }}"
+          labels: "automated"
+          reviewers: "jcdcdev"
+          assignees: "jcdcdev"
