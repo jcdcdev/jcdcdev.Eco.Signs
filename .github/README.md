@@ -90,6 +90,10 @@ These can be added/removed to your preference
 
 Leave a comment if you have any suggestions or feature requests.
 
+### Suggest a sign in game
+
+Run `/sign suggest <your sign idea>` in game. The command copies a prefilled GitHub sign suggestion link to your clipboard and shows a clickable link in chat.
+
 ## Version Table
 | Version | Core Version | Game Version |
 |-----|---------| -----------|
