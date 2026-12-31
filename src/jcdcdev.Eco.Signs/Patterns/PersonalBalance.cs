@@ -80,7 +80,7 @@ public partial class PersonalBalance : IOver9000SignPowerModPluginTag
     public bool Enabled => true;
     public Regex TagRegex => Pattern();
 
-    [GeneratedRegex(@"</bankAccount(.*)>", RegexOptions.Compiled)]
+    [GeneratedRegex(@"</bankAccount([^>]*)>", RegexOptions.Compiled)]
     private static partial Regex Pattern();
 }
 
