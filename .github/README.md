@@ -28,7 +28,7 @@ This mod extends the awesome Over9000SignPowerMod by adding patterns that I find
 
 `</onlineCount>`
 
-![onlineCount.png](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/onlineCount.png?raw=true)
+![Online player count sign showing PLAYERS ONLINE 1](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/onlineCount.png?raw=true)
 
 ### Bank Account Balance
 
@@ -36,7 +36,7 @@ Displays the bank account balance for the specified player.
 
 `</bankAccount playerName currency i n>`
 
-![bankAccount.png](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/bankAccount.png?raw=true)
+![Bank account balance sign showing EcoCoin and 100.00](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/bankAccount.png?raw=true)
 
 #### Settings
 
@@ -51,7 +51,7 @@ Displays the average cost of 1000 calories across all food items currently for s
 
 `</calorieCost>`
 
-![calorieCount.png](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/calorieCount.png?raw=true)
+![Calorie cost sign showing 1000 CALORIES and 8.50](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/calorieCount.png?raw=true)
 
 #### Settings
 
@@ -64,7 +64,7 @@ These can be added/removed to your preference
 
 Displays items as icons for a given store!
 
-![](https://image.modcdn.io/members/2215/26012295/profile/store.gif)
+![Store stock sign cycling through sell offers with stock and price](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/store.gif?raw=true)
 
 `</store id oos sell buy price stock>`
 
