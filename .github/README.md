@@ -80,6 +80,34 @@ These can be added/removed to your preference
 - **price** - display the price
 - **stock** - display the stock level
 
+### Money Supply
+
+Displays currency circulation and total supply.
+
+`</moneySupply>`
+
+Shows total currency in circulation across all currencies.
+
+![Money supply sign showing total currency in circulation 100.00](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/moneySupplyTotal.png?raw=true)
+
+`</moneySupply currencyName>`
+
+Shows circulation and total supply for one currency.
+
+![Money supply sign showing EcoCoin circulation 100.00 and total supply 100.00](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/moneySupply.png?raw=true)
+
+#### Settings
+
+- **currencyName** - optional - name of the currency to display
+
+### Currency Count
+
+Displays the number of active currencies.
+
+`</currencyCount>`
+
+![Currency count sign showing 2](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/currencyCount.png?raw=true)
+
 ### How to get store id
 
 1. Look/aim at the store
