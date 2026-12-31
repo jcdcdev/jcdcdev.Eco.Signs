@@ -4,7 +4,6 @@ using Eco.Gameplay.Economy;
 using Eco.Gameplay.Objects;
 using Eco.Gameplay.Players;
 using Eco.Shared.Utils;
-using jcdcdev.Eco.Core.Logging;
 using Over9000SignPowerMod.Plugins.Interfaces;
 
 namespace jcdcdev.Eco.Signs.Patterns;
@@ -16,6 +15,11 @@ public partial class PersonalBalance : IOver9000SignPowerModPluginTag
     public string ProcessTag(Match match, int tagNum, WorldObject worldObject, User registrar)
     {
         var model = PersonalBalanceOptions.Create(match.Groups[1].Value);
+        if (!string.IsNullOrWhiteSpace(model.Error))
+        {
+            return model.Error;
+        }
+
         var userName = model.UserName;
         if (string.IsNullOrWhiteSpace(userName))
         {
@@ -80,43 +84,64 @@ public partial class PersonalBalance : IOver9000SignPowerModPluginTag
     public bool Enabled => true;
     public Regex TagRegex => Pattern();
 
-    [GeneratedRegex(@"</bankAccount(.*)>", RegexOptions.Compiled)]
+    [GeneratedRegex(@"</bankAccount([^>]*)>", RegexOptions.Compiled)]
     private static partial Regex Pattern();
 }
 
 public class PersonalBalanceOptions
 {
-    private PersonalBalanceOptions(string? userName, string? currency, bool showIcon, bool showName)
+    private PersonalBalanceOptions(string? userName, string? currency, bool showIcon, bool showName, string? error = null)
     {
         UserName = userName;
         Currency = currency;
         ShowIcon = showIcon;
         ShowName = showName;
+        Error = error;
     }
 
     public string? UserName { get; set; }
     public string? Currency { get; set; }
     public bool ShowIcon { get; set; }
     public bool ShowName { get; set; }
+    public string? Error { get; }
 
     public static PersonalBalanceOptions Create(string value)
     {
-        try
+        var segments = value.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+        if (segments.Length == 0)
         {
-            var segments = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            var validFlags = new[] { "i", "n" };
-            var flags = segments.Where(x => x.Length == 1 && validFlags.Contains(x)).ToList();
-            var others = segments.Except(flags).ToList();
-            var userName = others[0];
-            var currency = others.Count > 1 ? others[1] : string.Empty;
-            var showIcon = flags.ContainsAny("i");
-            var showName = flags.ContainsAny("n");
-            return new PersonalBalanceOptions(userName, currency, showIcon, showName);
-        }
-        catch (Exception ex)
-        {
-            Logger.WriteLine(ex.Message, ConsoleColor.Red);
             return new PersonalBalanceOptions(null, null, false, false);
         }
+
+        var userName = segments[0];
+        string? currency = null;
+        var showIcon = false;
+        var showName = false;
+
+        for (var i = 1; i < segments.Length; i++)
+        {
+            var segment = segments[i];
+            if (segment == "i")
+            {
+                showIcon = true;
+                continue;
+            }
+
+            if (segment == "n")
+            {
+                showName = true;
+                continue;
+            }
+
+            if (currency == null)
+            {
+                currency = segment;
+                continue;
+            }
+
+            return new PersonalBalanceOptions(userName, currency, showIcon, showName, Constants.Errors.TooManyOptions);
+        }
+
+        return new PersonalBalanceOptions(userName, currency, showIcon, showName);
     }
 }

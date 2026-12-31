@@ -1,4 +1,5 @@
 ﻿using System.Collections.Concurrent;
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using Eco.Gameplay.Components;
@@ -11,13 +12,19 @@ namespace jcdcdev.Eco.Signs.Patterns;
 
 public partial class StoreIcons : IOver9000SignPowerModPluginTag
 {
-    private readonly ConcurrentDictionary<Guid, int> _count = new();
+    private static readonly ConcurrentDictionary<(Guid ObjectId, int TagNum), int> Counts = new();
+
+    static StoreIcons()
+    {
+        WorldObjectManager.WorldObjectRemovedEvent.Add(RemoveState);
+    }
 
     public bool CanProcessed(WorldObject worldObject, User registrar) => true;
 
     public string ProcessTag(Match match, int tagNum, WorldObject worldObject, User registrar)
     {
-        var tick = GetCurrentTick(worldObject.ObjectID);
+        var key = (worldObject.ObjectID, tagNum);
+        var tick = GetCurrentTick(key);
         var id = Constants.RegexPatterns.Guid.Match(match.Value);
         if (!Guid.TryParse(id.Value, out var guid))
         {
@@ -99,11 +106,11 @@ public partial class StoreIcons : IOver9000SignPowerModPluginTag
             }
 
             output.Append(
-                $"<br><size=50%><ecoicon name=\"Currency\"> {item.Price.ToString("F").PadRight(5, '0').Substring(0, 5)}</size>");
+                $"<br><size=50%><ecoicon name=\"Currency\"> {item.Price.ToString("F2", CultureInfo.InvariantCulture)}</size>");
         }
 
         tick++;
-        SetNextTick(worldObject.ObjectID, tick);
+        SetNextTick(key, tick);
         return output.ToString();
     }
 
@@ -111,9 +118,18 @@ public partial class StoreIcons : IOver9000SignPowerModPluginTag
     public bool Enabled => true;
     public Regex TagRegex => Pattern();
 
-    private int GetCurrentTick(Guid objectId) => _count.GetValueOrDefault(objectId, 1);
+    private static int GetCurrentTick((Guid ObjectId, int TagNum) key) => Counts.GetValueOrDefault(key, 1);
 
-    private void SetNextTick(Guid objectId, int tick) => _count[objectId] = tick;
+    private static void SetNextTick((Guid ObjectId, int TagNum) key, int tick) => Counts[key] = tick;
+
+    private static void RemoveState(WorldObject worldObject)
+    {
+        if (worldObject == null) return;
+        foreach (var key in Counts.Keys.Where(x => x.ObjectId == worldObject.ObjectID).ToList())
+        {
+            Counts.TryRemove(key, out _);
+        }
+    }
     
     [GeneratedRegex("</store (.*?)>", RegexOptions.Compiled)]
     private static partial Regex Pattern();
