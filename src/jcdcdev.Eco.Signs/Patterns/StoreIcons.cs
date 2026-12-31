@@ -1,4 +1,5 @@
 ﻿using System.Collections.Concurrent;
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using Eco.Gameplay.Components;
@@ -99,7 +100,7 @@ public partial class StoreIcons : IOver9000SignPowerModPluginTag
             }
 
             output.Append(
-                $"<br><size=50%><ecoicon name=\"Currency\"> {item.Price.ToString("F").PadRight(5, '0').Substring(0, 5)}</size>");
+                $"<br><size=50%><ecoicon name=\"Currency\"> {item.Price.ToString("F2", CultureInfo.InvariantCulture)}</size>");
         }
 
         tick++;
