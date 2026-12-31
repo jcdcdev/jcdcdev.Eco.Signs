@@ -20,5 +20,6 @@ internal static partial class Constants
         public const string NoHoldingsForUser = "<color=red>Error</color><br>No holdings can be found for {0}";
         public const string TooManyHoldingsForUser = "<color=red>Error</color><br>More than one holding found for {0}<br>Please specify currency: {1}";
         public const string NoUserSpecified = "<color=red>Error</color><br>No user specified";
+        public const string TooManyOptions = "<color=red>Error</color><br>Too many bank account options";
     }
 }
