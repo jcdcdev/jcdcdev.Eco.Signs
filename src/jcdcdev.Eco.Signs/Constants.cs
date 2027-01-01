@@ -22,5 +22,8 @@ internal static partial class Constants
         public const string NoUserSpecified = "<color=red>Error</color><br>No user specified";
         public const string TooManyOptions = "<color=red>Error</color><br>Too many bank account options";
         public const string CurrencyNotFound = "<color=red>Error</color><br>Currency {0} cannot be found";
+        public const string NoItemSpecified = "<color=red>Error</color><br>No item specified";
+        public const string ItemNotFound = "<color=red>Error</color><br>Item {0} cannot be found";
+        public const string ItemAmbiguous = "<color=red>Error</color><br>Multiple items match {0}";
     }
 }

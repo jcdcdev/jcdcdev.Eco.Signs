@@ -108,6 +108,28 @@ Displays the number of active currencies.
 
 ![Currency count sign showing 2](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/currencyCount.png?raw=true)
 
+### Market Price
+
+Displays the cheapest selling price and best buying price for an item across all stores. Prices update when Core refreshes store data.
+
+`</marketPrice item>`
+
+![Market price sign showing Tomato sell 1.25 and buy 0.60](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/marketPrice.png?raw=true)
+
+`</marketPrice item sell>`
+
+![Market price sign showing Tomato sell 1.25](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/marketPriceSell.png?raw=true)
+
+`</marketPrice item buy>`
+
+![Market price sign showing Tomato buy 0.60](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/marketPriceBuy.png?raw=true)
+
+#### Settings
+
+- **item** - required - item name or type name, for example `Tomato` or `TomatoItem`
+- **sell** - optional - show only the cheapest selling price
+- **buy** - optional - show only the best buying price
+
 ### How to get store id
 
 1. Look/aim at the store
