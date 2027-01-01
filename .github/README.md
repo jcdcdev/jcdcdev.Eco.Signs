@@ -130,6 +130,26 @@ Displays the cheapest selling price and best buying price for an item across all
 - **sell** - optional - show only the cheapest selling price
 - **buy** - optional - show only the best buying price
 
+### Store Count
+
+Displays the number of stores.
+
+`</storeCount>`
+
+![Store count sign showing 2](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/storeCount.png?raw=true)
+
+### Store Summary
+
+Displays the number of selling offers, buying offers and out of stock offers for a store.
+
+`</storeSummary id>`
+
+![Store summary sign showing selling 5, buying 2 and out of stock 1](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/storeSummary.png?raw=true)
+
+#### Settings
+
+- **id** - required - id of the store
+
 ### How to get store id
 
 1. Look/aim at the store
