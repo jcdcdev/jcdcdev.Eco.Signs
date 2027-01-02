@@ -27,5 +27,8 @@ internal static partial class Constants
         public const string ItemAmbiguous = "<color=red>Error</color><br>Multiple items match {0}";
         public const string NoSettlementSpecified = "<color=red>Error</color><br>No settlement specified";
         public const string SettlementNotFound = "<color=red>Error</color><br>Settlement {0} cannot be found";
+        public const string PowerGridInvalid = "<color=red>Error</color><br>Failed to extract power grid id";
+        public const string PowerGridNotFound = "<color=red>Error</color><br>Power grid cannot be found";
+        public const string NoPowerGrids = "<color=red>Error</color><br>No power grids found";
     }
 }

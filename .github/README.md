@@ -169,6 +169,24 @@ Shows only the settlement population.
 - **name** - required - name of the settlement
 - **population** - optional - show only the settlement population
 
+### Power Grid
+
+Displays stored energy, capacity, supply, demand and efficiency.
+
+`</powerGrid>`
+
+Shows totals for all power grids combined.
+
+`</powerGrid id>`
+
+Shows one grid when there are several. Use the object id of any object connected to the grid.
+
+![Power grid sign showing stored 50.0/100.0, supply 80.0, demand 100.0 and efficiency 80%](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/powerGrid.png?raw=true)
+
+#### Settings
+
+- **id** - optional - object id of any object connected to the grid
+
 ### How to get store id
 
 1. Look/aim at the store
