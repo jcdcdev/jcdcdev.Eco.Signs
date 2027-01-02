@@ -80,6 +80,113 @@ These can be added/removed to your preference
 - **price** - display the price
 - **stock** - display the stock level
 
+### Money Supply
+
+Displays currency circulation and total supply.
+
+`</moneySupply>`
+
+Shows total currency in circulation across all currencies.
+
+![Money supply sign showing total currency in circulation 100.00](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/moneySupplyTotal.png?raw=true)
+
+`</moneySupply currencyName>`
+
+Shows circulation and total supply for one currency.
+
+![Money supply sign showing EcoCoin circulation 100.00 and total supply 100.00](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/moneySupply.png?raw=true)
+
+#### Settings
+
+- **currencyName** - optional - name of the currency to display
+
+### Currency Count
+
+Displays the number of active currencies.
+
+`</currencyCount>`
+
+![Currency count sign showing 2](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/currencyCount.png?raw=true)
+
+### Market Price
+
+Displays the cheapest selling price and best buying price for an item across all stores. Prices update when Core refreshes store data.
+
+`</marketPrice item>`
+
+![Market price sign showing Tomato sell 1.25 and buy 0.60](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/marketPrice.png?raw=true)
+
+`</marketPrice item sell>`
+
+![Market price sign showing Tomato sell 1.25](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/marketPriceSell.png?raw=true)
+
+`</marketPrice item buy>`
+
+![Market price sign showing Tomato buy 0.60](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/marketPriceBuy.png?raw=true)
+
+#### Settings
+
+- **item** - required - item name or type name, for example `Tomato` or `TomatoItem`
+- **sell** - optional - show only the cheapest selling price
+- **buy** - optional - show only the best buying price
+
+### Store Count
+
+Displays the number of stores.
+
+`</storeCount>`
+
+![Store count sign showing 2](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/storeCount.png?raw=true)
+
+### Store Summary
+
+Displays the number of selling offers, buying offers and out of stock offers for a store.
+
+`</storeSummary id>`
+
+![Store summary sign showing selling 5, buying 2 and out of stock 1](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/storeSummary.png?raw=true)
+
+#### Settings
+
+- **id** - required - id of the store
+
+### Settlement Stats
+
+Displays population, citizen count, culture boost and treasury balance for a settlement.
+
+`</settlement name>`
+
+![Settlement stats sign showing population 6, citizens 6, culture boost 0.00 and treasury 250.00](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/settlementStats.png?raw=true)
+
+`</settlement name population>`
+
+Shows only the settlement population.
+
+![Settlement population sign showing 6](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/settlementPopulation.png?raw=true)
+
+#### Settings
+
+- **name** - required - name of the settlement
+- **population** - optional - show only the settlement population
+
+### Power Grid
+
+Displays stored energy, capacity, supply, demand and efficiency.
+
+`</powerGrid>`
+
+Shows totals for all power grids combined.
+
+`</powerGrid id>`
+
+Shows one grid when there are several. Use the object id of any object connected to the grid.
+
+![Power grid sign showing stored 50.0/100.0, supply 80.0, demand 100.0 and efficiency 80%](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/powerGrid.png?raw=true)
+
+#### Settings
+
+- **id** - optional - object id of any object connected to the grid
+
 ### How to get store id
 
 1. Look/aim at the store

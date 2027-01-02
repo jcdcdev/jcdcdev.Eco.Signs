@@ -21,5 +21,14 @@ internal static partial class Constants
         public const string TooManyHoldingsForUser = "<color=red>Error</color><br>More than one holding found for {0}<br>Please specify currency: {1}";
         public const string NoUserSpecified = "<color=red>Error</color><br>No user specified";
         public const string TooManyOptions = "<color=red>Error</color><br>Too many bank account options";
+        public const string CurrencyNotFound = "<color=red>Error</color><br>Currency {0} cannot be found";
+        public const string NoItemSpecified = "<color=red>Error</color><br>No item specified";
+        public const string ItemNotFound = "<color=red>Error</color><br>Item {0} cannot be found";
+        public const string ItemAmbiguous = "<color=red>Error</color><br>Multiple items match {0}";
+        public const string NoSettlementSpecified = "<color=red>Error</color><br>No settlement specified";
+        public const string SettlementNotFound = "<color=red>Error</color><br>Settlement {0} cannot be found";
+        public const string PowerGridInvalid = "<color=red>Error</color><br>Failed to extract power grid id";
+        public const string PowerGridNotFound = "<color=red>Error</color><br>Power grid cannot be found";
+        public const string NoPowerGrids = "<color=red>Error</color><br>No power grids found";
     }
 }
