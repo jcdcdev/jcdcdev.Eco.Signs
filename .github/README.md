@@ -150,6 +150,25 @@ Displays the number of selling offers, buying offers and out of stock offers for
 
 - **id** - required - id of the store
 
+### Settlement Stats
+
+Displays population, citizen count, culture boost and treasury balance for a settlement.
+
+`</settlement name>`
+
+![Settlement stats sign showing population 6, citizens 6, culture boost 0.00 and treasury 250.00](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/settlementStats.png?raw=true)
+
+`</settlement name population>`
+
+Shows only the settlement population.
+
+![Settlement population sign showing 6](https://github.com/jcdcdev/jcdcdev.Eco.Signs/blob/main/docs/screenshots/settlementPopulation.png?raw=true)
+
+#### Settings
+
+- **name** - required - name of the settlement
+- **population** - optional - show only the settlement population
+
 ### How to get store id
 
 1. Look/aim at the store
